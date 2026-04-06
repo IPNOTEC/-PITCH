@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPNOTEC CORP — Investor Pitch 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F7F4;
+  --surface: #FFFFFF;
+  --border: #E2E0DA;
+  --border-strong: #C8C5BC;
+  --text-primary: #0D0D0B;
+  --text-secondary: #5A5750;
+  --text-tertiary: #9A9790;
+  --accent: #1A1F6B;
+  --accent-light: #E8EAFB;
+  --accent-mid: #3B42A0;
+  --green: #0F6E3A;
+  --green-light: #E4F5EC;
+  --amber: #8A5200;
+  --amber-light: #FEF3E2;
+  --red: #8B1A1A;
+  --red-light: #FDEAEA;
+  --mono: 'DM Mono', monospace;
+  --display: 'Syne', sans-serif;
+  --body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── PRINT / SHARE HEADER ── */
+.doc-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.doc-header-brand { font-weight: 500; }
+.doc-header-right { display: flex; gap: 24px; align-items: center; opacity: 0.75; }
+.print-btn {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 4px 12px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.print-btn:hover { background: rgba(255,255,255,0.25); }
+
+/* ── WRAPPER ── */
+.wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+/* ── COVER ── */
+.cover {
+  border: 0.5px solid var(--border-strong);
+  background: var(--surface);
+  padding: 48px 48px 36px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 5px; height: 100%;
+  background: var(--accent);
+}
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+.cover-wordmark {
+  font-family: var(--display);
+  font-size: 3.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  line-height: 1;
+}
+.cover-tagline {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+.cover-badge {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  border: 0.5px solid var(--border-strong);
+  padding: 6px 12px;
+  color: var(--text-secondary);
+  text-align: right;
+  line-height: 1.8;
+}
+.cover-headline {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  max-width: 580px;
+}
+.cover-sub {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 540px;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+.cover-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 0.5px solid var(--border-strong);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-decoration: none;
+  background: var(--accent-light);
+  transition: all 0.2s;
+}
+.live-link:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.live-link .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.cover-footer {
+  border-top: 0.5px solid var(--border);
+  padding-top: 16px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+
+/* ── METRIC GRID ── */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+  margin-bottom: 24px;
+}
+.metric-cell {
+  background: var(--surface);
+  padding: 20px 18px;
+  text-align: center;
+}
+.metric-n {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.metric-n.green { color: var(--green); }
+.metric-l {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border-strong);
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.card.accent-left::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 4px; height: 100%;
+  background: var(--accent);
+}
+.card.accent-left.green::before { background: var(--green); }
+.card-header {
+  padding: 20px 28px 16px;
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.card-title {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-subtitle {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  margin-top: 3px;
+}
+.card-tag {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border: 0.5px solid var(--border-strong);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.card-tag.blue { background: var(--accent-light); color: var(--accent); border-color: var(--accent-mid); }
+.card-tag.green-tag { background: var(--green-light); color: var(--green); border-color: var(--green); }
+.card-body { padding: 24px 28px; }
+
+/* ── PRODUCT CARDS ── */
+.product-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.flow-step {
+  border: 0.5px solid var(--border);
+  background: var(--bg);
+  padding: 14px 16px;
+}
+.flow-step-n {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+.flow-step-title {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+.flow-step-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.flow-arrow {
+  font-family: var(--mono);
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+  padding: 0 12px;
+  text-align: center;
+}
+.product-pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+  margin-bottom: 16px;
+}
+.pricing-cell {
+  background: var(--surface);
+  padding: 18px 16px;
+}
+.pricing-amount {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.pricing-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+.pricing-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.cap-badge {
+  display: inline-block;
+  background: var(--amber-light);
+  color: var(--amber);
+  border: 0.5px solid #E8D5B0;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  margin-top: 8px;
+}
+.cap-badge.blue-badge {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: #BCC2F0;
+}
+
+/* ── RECON 505 BANNER ── */
+.recon-banner {
+  background: var(--text-primary);
+  color: #fff;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.recon-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  margin-bottom: 2px;
+}
+.recon-title {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.recon-arrow {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  opacity: 0.3;
+}
+.recon-desc {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  max-width: 380px;
+  line-height: 1.5;
+}
+
+/* ── PROBLEM / SOLUTION ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.bullet-list { list-style: none; }
+.bullet-list li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  align-items: flex-start;
+}
+.bullet-list li:last-child { border-bottom: none; }
+.bullet-list li::before {
+  content: '—';
+  font-family: var(--mono);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+.bullet-list li strong { color: var(--text-primary); }
+
+.stat-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+  margin-bottom: 16px;
+}
+.stat-trio-cell {
+  background: var(--surface);
+  padding: 20px;
+  text-align: center;
+}
+.stat-trio-n {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-trio-n.red { color: var(--red); }
+.stat-trio-n.amber { color: var(--amber); }
+.stat-trio-n.blue { color: var(--accent); }
+.stat-trio-l {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+/* ── FINANCIAL MODEL (INTERACTIVE) ── */
+.fin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.fin-block {
+  border: 0.5px solid var(--border);
+  padding: 20px;
+}
+.fin-block-title {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid var(--border);
+}
+.fin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 0.82rem;
+}
+.fin-row:last-child { border-bottom: none; font-weight: 500; }
+.fin-row-label { color: var(--text-secondary); }
+.fin-row-val {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+.fin-row-val.green { color: var(--green); font-weight: 500; }
+.fin-row-val.accent { color: var(--accent); font-weight: 500; }
+
+/* ── SLIDER CONTROLS ── */
+.slider-section {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.slider-title {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.slider-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  width: 160px;
+  flex-shrink: 0;
+}
+.slider-row input[type=range] {
+  flex: 1;
+  height: 3px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.slider-val {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── OUTPUT BOX ── */
+.output-box {
+  background: var(--accent);
+  color: #fff;
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-bottom: 24px;
+}
+.output-cell { padding: 0 20px 0 0; }
+.output-cell:not(:last-child) {
+  border-right: 1px solid rgba(255,255,255,0.15);
+  padding-right: 20px;
+}
+.output-n {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.output-l {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+/* ── USE OF FUNDS ── */
+.funds-bar-wrap {
+  margin-bottom: 20px;
+}
+.funds-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.funds-name {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  width: 140px;
+  flex-shrink: 0;
+}
+.funds-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  position: relative;
+}
+.funds-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.6s ease;
+}
+.funds-bar-fill.green-fill { background: var(--green); }
+.funds-bar-fill.amber-fill { background: #D4860A; }
+.funds-amount {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  width: 50px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.funds-pct {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  width: 30px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── ASK PANEL ── */
+.ask-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.ask-amount-display {
+  font-family: var(--display);
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.ask-note {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+.ask-targets {
+  border: 0.5px solid var(--border);
+  padding: 20px;
+}
+.target-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 0.82rem;
+}
+.target-row:last-child { border-bottom: none; }
+.target-label { color: var(--text-secondary); }
+.target-val {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+.target-val.green { color: var(--green); }
+
+/* ── ROADMAP ── */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+  margin-bottom: 16px;
+}
+.roadmap-cell {
+  background: var(--surface);
+  padding: 18px 16px;
+  position: relative;
+}
+.roadmap-cell.active { background: var(--accent-light); }
+.roadmap-q {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+}
+.roadmap-cell.active .roadmap-q { color: var(--accent); }
+.roadmap-milestone {
+  font-family: var(--display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.roadmap-items {
+  list-style: none;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.roadmap-items li::before {
+  content: '· ';
+  color: var(--text-tertiary);
+}
+.now-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  margin-bottom: 4px;
+}
+
+/* ── COMPARISON TABLE ── */
+.comp-wrap { overflow-x: auto; margin-bottom: 16px; }
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.comp-table th {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  font-weight: 400;
+  padding: 10px 14px;
+  border-bottom: 0.5px solid var(--border-strong);
+  text-align: center;
+  white-space: nowrap;
+}
+.comp-table th:first-child { text-align: left; }
+.comp-table th.hl { color: var(--accent); font-weight: 500; }
+.comp-table td {
+  padding: 9px 14px;
+  border-bottom: 0.5px solid var(--border);
+  color: var(--text-secondary);
+  text-align: center;
+}
+.comp-table td:first-child { text-align: left; color: var(--text-primary); }
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table .yes { color: var(--green); font-family: var(--mono); }
+.comp-table .no { color: var(--text-tertiary); font-family: var(--mono); }
+.comp-table .hl-col { background: var(--accent-light); color: var(--accent); }
+
+/* ── FOUNDER ── */
+.founder-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 24px 28px;
+  border: 0.5px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 16px;
+}
+.founder-avatar {
+  width: 56px; height: 56px;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.founder-name {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+.founder-role {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+}
+.founder-bg {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.employer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.employer-tag {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border: 0.5px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+/* ── QUOTE ── */
+.close-quote {
+  border-left: 3px solid var(--accent);
+  padding: 16px 24px;
+  background: var(--accent-light);
+  margin-bottom: 16px;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1.6;
+}
+.close-attr {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  padding: 0 24px;
+  margin-bottom: 24px;
+}
+
+/* ── CIN FOOTER ── */
+.cin-footer {
+  border-top: 0.5px solid var(--border-strong);
+  padding-top: 20px;
+  margin-top: 24px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  text-align: center;
+  line-height: 2;
+}
+
+/* ── PAGE CIN (inline) ── */
+.page-cin {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--border);
+}
+
+/* ── TRACTION LINKS ── */
+.traction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+  margin-bottom: 12px;
+}
+.traction-item {
+  background: var(--surface);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: background 0.15s;
+}
+.traction-item:hover { background: var(--accent-light); }
+.traction-left { display: flex; align-items: center; gap: 10px; }
+.status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-dot.live { background: var(--green); }
+.status-dot.wip { background: var(--amber); }
+.traction-url {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+.traction-badge {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border: 0.5px solid var(--border);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* ── PRINT STYLES ── */
+@media print {
+  .doc-header { position: static; }
+  .print-btn { display: none; }
+  .wrapper { padding: 20px; max-width: 100%; }
+  .card, .cover { break-inside: avoid; }
+  body { background: #fff; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .wrapper { padding: 24px 16px 60px; }
+  .metric-grid { grid-template-columns: repeat(3, 1fr); }
+  .metric-cell:nth-child(n+4) { display: none; }
+  .two-col, .fin-grid, .ask-panel { grid-template-columns: 1fr; }
+  .output-box { grid-template-columns: repeat(2, 1fr); }
+  .roadmap { grid-template-columns: repeat(2, 1fr); }
+  .cover-top { flex-direction: column; gap: 16px; }
+  .cover { padding: 28px 24px 24px; }
+  .product-flow { grid-template-columns: 1fr; }
+  .flow-arrow { transform: rotate(90deg); }
+  .product-pricing { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ── -->
+<div class="doc-header">
+  <div class="doc-header-brand">IPNOTEC CORP · INVESTOR PITCH DECK · 2026</div>
+  <div class="doc-header-right">
+    <span>CIN: U63122KA2026OPC214615</span>
+    <button class="print-btn" onclick="window.print()">▸ EXPORT PDF</button>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- ══════════════════════════════════════════
+       COVER
+  ══════════════════════════════════════════ -->
+  <div class="cover accent-left">
+    <div class="cover-top">
+      <div>
+        <div class="cover-wordmark">IPNOTEC</div>
+        <div class="cover-tagline">One Name · One Website · One Application · One Digital Nation</div>
+      </div>
+      <div class="cover-badge">
+        SEED ROUND · 2026<br>
+        BENGALURU, INDIA<br>
+        CONFIDENTIAL
+      </div>
+    </div>
+
+    <div class="cover-headline">India's First Verified Human Network — Turning Chaos into Clarity at ₹101</div>
+    <div class="cover-sub">
+      900 million internet users. Zero verified identity layer. IPNOTEC fixes this with a phone-based bonding protocol — no hardware, no app downloads, no external resources. One name. One fee. Two products. A single digital nation.
+    </div>
+
+    <div class="cover-links">
+      <a class="live-link" href="https://www.ipnotec.com" target="_blank" rel="noopener">
+        <span class="dot"></span> www.ipnotec.com — Single End Users
+      </a>
+      <a class="live-link" href="https://www.ipnotec.net" target="_blank" rel="noopener">
+        <span class="dot"></span> www.ipnotec.net — HotSpot Managers
+      </a>
+    </div>
+
+    <div class="cover-footer">
+      <span>IPNOTEC CORP · CIN: U63122KA2026OPC214615 · MCA VERIFIED</span>
+      <span>Bharath Bholey, Founder & CEO · Bengaluru, Karnataka, India</span>
+      <span>CONFIDENTIAL · FOR INVESTOR USE ONLY</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       LIVE DASHBOARD METRICS
+  ══════════════════════════════════════════ -->
+  <div class="section-label">01 — Snapshot</div>
+  <div class="metric-grid">
+    <div class="metric-cell">
+      <div class="metric-n">₹55L</div>
+      <div class="metric-l">Seed Ask</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-n">1,100</div>
+      <div class="metric-l">Target Customers</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-n green">82%</div>
+      <div class="metric-l">Gross Margin</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-n">M8</div>
+      <div class="metric-l">Break-even</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-n">3</div>
+      <div class="metric-l">Launch Cities</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PROBLEM
+  ══════════════════════════════════════════ -->
+  <div class="section-label">02 — The Problem</div>
+
+  <div class="stat-trio">
+    <div class="stat-trio-cell">
+      <div class="stat-trio-n red">900M+</div>
+      <div class="stat-trio-l">Indian internet users · zero verified layer</div>
+    </div>
+    <div class="stat-trio-cell">
+      <div class="stat-trio-n amber">₹4.2T</div>
+      <div class="stat-trio-l">Annual loss from trust failures</div>
+    </div>
+    <div class="stat-trio-cell">
+      <div class="stat-trio-n blue">73%</div>
+      <div class="stat-trio-l">Business contacts unverified</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card accent-left">
+      <div class="card-header">
+        <div>
+          <div class="card-title">The Noise Economy</div>
+          <div class="card-subtitle">WHY NOTHING WORKS TODAY</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="bullet-list">
+          <li>Every WhatsApp group, every LinkedIn connection — <strong>unverified noise.</strong></li>
+          <li>No verified identity layer linking phone → profession → industry in real time.</li>
+          <li>No compliance score for individuals or small businesses — everyone looks identical.</li>
+          <li>Your network data is owned by platforms. You receive <strong>zero return on time spent.</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card accent-left green">
+      <div class="card-header">
+        <div>
+          <div class="card-title">The IPNOTEC Fix</div>
+          <div class="card-subtitle">CHAOS → CLARITY</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="bullet-list">
+          <li>Phone as Command Center. Your SIM is your key. <strong>No hardware.</strong></li>
+          <li>One verified name bonded at ₹101 — one-time or monthly.</li>
+          <li>Data shared within a capped, trusted group. AI-generated minutes sent by email.</li>
+          <li>The only tech needed: a website and one email address — <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8cbdbcbdcce5fce2e3f8e9efa2efe3e1">[email&#160;protected]</a></strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PRODUCT 1 — .COM
+  ══════════════════════════════════════════ -->
+  <div class="section-label">03 — Product 1: Consumer Network</div>
+
+  <div class="card accent-left">
+    <div class="card-header">
+      <div>
+        <div class="card-title" style="font-size:1.4rem;">
+          <a href="https://www.ipnotec.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">www.ipnotec.com ↗</a>
+        </div>
+        <div class="card-subtitle">PHONE AS COMMAND CENTER · VERIFIED HUMAN NETWORKING</div>
+      </div>
+      <div class="card-tag blue">CONSUMER</div>
+    </div>
+    <div class="card-body">
+
+      <div class="product-flow">
+        <div class="flow-step">
+          <div class="flow-step-n">STEP 01</div>
+          <div class="flow-step-title">Phone WiFi</div>
+          <div class="flow-step-desc">Any Indian mobile becomes the anchor. No app install. Browser-native onboarding.</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-n">STEP 02</div>
+          <div class="flow-step-title">Pay ₹101 · Name Created</div>
+          <div class="flow-step-desc">One bonding fee. Verified identity assigned. Your permanent node on India's first signal-verified network.</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-n">STEP 03</div>
+          <div class="flow-step-title">AI-Powered Group</div>
+          <div class="flow-step-desc">Data sharing enabled, capped at 11 users. Admin + backup panel. AI MoM auto-sent to registered email.</div>
+        </div>
+      </div>
+
+      <div class="product-pricing">
+        <div class="pricing-cell">
+          <div class="pricing-amount">₹101</div>
+          <div class="pricing-label">Bonding Fee</div>
+          <div class="pricing-desc">One-time name creation and identity verification on the network.</div>
+          <span class="cap-badge blue-badge">ONE-TIME ACTIVATION</span>
+        </div>
+        <div class="pricing-cell">
+          <div class="pricing-amount">11</div>
+          <div class="pricing-label">User Cap per Group</div>
+          <div class="pricing-desc">1 Admin + 10 members. Trust is enforced by design — not policy.</div>
+          <span class="cap-badge">STRUCTURAL MOAT</span>
+        </div>
+        <div class="pricing-cell">
+          <div class="pricing-amount">₹0</div>
+          <div class="pricing-label">External Resources</div>
+          <div class="pricing-desc">Website + one email address. That is the entire tech stack required.</div>
+          <span class="cap-badge">ZERO INFRA COST</span>
+        </div>
+      </div>
+
+      <div style="padding:14px 18px;border:0.5px solid var(--accent-light);background:var(--accent-light);font-size:0.82rem;color:var(--accent);">
+        <strong>The Story:</strong> Phone WiFi → One Name Bonded and Name Created @₹101 → Enables data sharing capped to 11 users → One Admin and Backup panel which sends AI MoM to registered email. <em>The only tech needed: a website and <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e8d9d8d9a8819886879c8d8bc68b8785">[email&#160;protected]</a></em>
+      </div>
+
+    </div>
+    <div class="page-cin">IPNOTEC CORP · CIN: U63122KA2026OPC214615 · BENGALURU, KARNATAKA</div>
+  </div>
+
+  <!-- RECON 505 TRANSITION -->
+  <div class="recon-banner">
+    <div>
+      <div class="recon-label">ERROR TRANSFORMATION</div>
+      <div class="recon-title">ERROR 404: Not Found → RECON 505 by IPNOTEC</div>
+    </div>
+    <div class="recon-arrow">→</div>
+    <div class="recon-desc">Every failed page request becomes a conversion opportunity. IPNOTEC intercepts the 404 and presents a branded RECON 505 portal — turning internet dead-ends into business onboarding moments.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PRODUCT 2 — .NET
+  ══════════════════════════════════════════ -->
+  <div class="section-label">04 — Product 2: Business Hotspot Platform</div>
+
+  <div class="card accent-left green">
+    <div class="card-header">
+      <div>
+        <div class="card-title" style="font-size:1.4rem;">
+          <a href="https://www.ipnotec.net" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">www.ipnotec.net ↗</a>
+        </div>
+        <div class="card-subtitle">HOTSPOT COMMUNICATION MODULE · CUSTOM CAPTIVE PORTALS · ADMIN CONTROL</div>
+      </div>
+      <div class="card-tag green-tag">BUSINESS</div>
+    </div>
+    <div class="card-body">
+
+      <div class="product-flow">
+        <div class="flow-step">
+          <div class="flow-step-n">STEP 01</div>
+          <div class="flow-step-title">Convert Your Internet</div>
+          <div class="flow-step-desc">Business converts their existing connection into a real Hotspot. No new hardware required to start.</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-n">STEP 02</div>
+          <div class="flow-step-title">Custom Captive Portal</div>
+          <div class="flow-step-desc">Fully manageable portal. Admin controls via phone screen. RECON 505 intercepts 404s. Only users in the Hotspot are connected.</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-n">STEP 03</div>
+          <div class="flow-step-title">Live in 50 Minutes</div>
+          <div class="flow-step-desc">Target: business onboarded within 50 minutes of payment completion. Custom dashboard from Day 1.</div>
+        </div>
+      </div>
+
+      <div class="product-pricing">
+        <div class="pricing-cell">
+          <div class="pricing-amount">₹505</div>
+          <div class="pricing-label">Monthly Subscription</div>
+          <div class="pricing-desc">Per custom captive portal. Must be active to maintain RECON 505 redirect and hotspot module.</div>
+          <span class="cap-badge blue-badge">RECURRING</span>
+        </div>
+        <div class="pricing-cell">
+          <div class="pricing-amount">₹5,005</div>
+          <div class="pricing-label">One-Time Portal Setup</div>
+          <div class="pricing-desc">Platform and portal only. Business owns their custom branded environment.</div>
+          <span class="cap-badge">ONE-TIME</span>
+        </div>
+        <div class="pricing-cell">
+          <div class="pricing-amount">₹50,005</div>
+          <div class="pricing-label">Full Hardware Package</div>
+          <div class="pricing-desc">Hardware + portal + premium support included. Full-stack business deployment.</div>
+          <span class="cap-badge">PREMIUM</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:0.5px solid var(--border);margin-top:4px;">
+        <div style="background:var(--surface);padding:16px 18px;">
+          <div style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.1em;color:var(--text-tertiary);margin-bottom:6px;">USER CAP</div>
+          <div style="font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--green);">55 Users</div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);">Maximum per hotspot. Controlled, verified community by design.</div>
+        </div>
+        <div style="background:var(--surface);padding:16px 18px;">
+          <div style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.1em;color:var(--text-tertiary);margin-bottom:6px;">ONBOARDING TARGET</div>
+          <div style="font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--accent);">50 Minutes</div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);">From payment to live portal. Business operational same day.</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="page-cin">IPNOTEC CORP · CIN: U63122KA2026OPC214615 · BENGALURU, KARNATAKA</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       COMPETITIVE ADVANTAGE
+  ══════════════════════════════════════════ -->
+  <div class="section-label">05 — Competitive Advantage</div>
+
+  <div class="card accent-left">
+    <div class="card-header">
+      <div>
+        <div class="card-title">No Competitor Does All Three</div>
+        <div class="card-subtitle">VERIFIED IDENTITY + INDUSTRY CLASSIFICATION + COMPLIANCE SCORE · ₹101 ENTRY</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="comp-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="hl">IPNOTEC</th>
+              <th>LinkedIn</th>
+              <th>Truecaller</th>
+              <th>JustDial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Aadhaar / DL Verification</td>
+              <td class="hl-col yes">✓</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td>Industry Classification</td>
+              <td class="hl-col yes">✓</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td>Compliance Score</td>
+              <td class="hl-col yes">✓</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td>Permanent Verified ID</td>
+              <td class="hl-col yes">✓</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td>Hotspot Business Module</td>
+              <td class="hl-col yes">✓</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td>India-Native + CIN Registered</td>
+              <td class="hl-col yes">✓</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="yes">✓</td>
+            </tr>
+            <tr>
+              <td>Entry Price</td>
+              <td class="hl-col" style="color:var(--accent);font-family:var(--mono);font-size:0.75rem;">₹101</td>
+              <td style="color:var(--text-tertiary);font-size:0.75rem;">Free/paid</td>
+              <td style="color:var(--text-tertiary);font-size:0.75rem;">Free</td>
+              <td style="color:var(--text-tertiary);font-size:0.75rem;">Paid</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="page-cin">IPNOTEC CORP · CIN: U63122KA2026OPC214615 · BENGALURU, KARNATAKA</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       INTERACTIVE FINANCIAL MODEL
+  ══════════════════════════════════════════ -->
+  <div class="section-label">06 — Financial Model</div>
+
+  <div class="card accent-left">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Interactive Unit Economics</div>
+        <div class="card-subtitle">ADJUST SLIDERS TO MODEL SCENARIOS · ALL FIGURES IN INR</div>
+      </div>
+      <div class="card-tag blue">LIVE MODEL</div>
+    </div>
+    <div class="card-body">
+
+      <!-- SLIDERS -->
+      <div class="slider-section">
+        <div class="slider-title">Adjust Assumptions</div>
+
+        <div class="slider-row">
+          <div class="slider-label">.COM Users (₹101/mo)</div>
+          <input type="range" id="comUsers" min="100" max="2000" value="1000" step="50" oninput="recalc()">
+          <div class="slider-val" id="comUsersVal">1,000</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">.NET Business Owners</div>
+          <input type="range" id="netOwners" min="10" max="300" value="100" step="5" oninput="recalc()">
+          <div class="slider-val" id="netOwnersVal">100</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">.NET Portal Setups (₹5,005)</div>
+          <input type="range" id="netSetups" min="0" max="100" value="30" step="5" oninput="recalc()">
+          <div class="slider-val" id="netSetupsVal">30</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">CAC per User (₹)</div>
+          <input type="range" id="cacInput" min="300" max="1500" value="800" step="50" oninput="recalc()">
+          <div class="slider-val" id="cacVal">₹800</div>
+        </div>
+      </div>
+
+      <!-- LIVE OUTPUT -->
+      <div class="output-box" id="outputBox">
+        <div class="output-cell">
+          <div class="output-n" id="out-mrr">₹1,55,500</div>
+          <div class="output-l">Monthly Revenue</div>
+        </div>
+        <div class="output-cell">
+          <div class="output-n" id="out-arr">₹18.66L</div>
+          <div class="output-l">Annual Revenue</div>
+        </div>
+        <div class="output-cell">
+          <div class="output-n" id="out-ltv">₹1,212</div>
+          <div class="output-l">LTV per User (Yr 1)</div>
+        </div>
+        <div class="output-cell">
+          <div class="output-n" id="out-be">Month 8</div>
+          <div class="output-l">Break-even</div>
+        </div>
+      </div>
+
+      <!-- DETAILED P&L -->
+      <div class="fin-grid">
+        <div class="fin-block">
+          <div class="fin-block-title">Revenue Breakdown</div>
+          <div class="fin-row">
+            <div class="fin-row-label">.COM Bonding (₹101 × users)</div>
+            <div class="fin-row-val" id="comRev">₹1,01,000</div>
+          </div>
+          <div class="fin-row">
+            <div class="fin-row-label">.NET Subscriptions (₹505 × owners)</div>
+            <div class="fin-row-val" id="netRev">₹50,500</div>
+          </div>
+          <div class="fin-row">
+            <div class="fin-row-label">.NET Portal Setups (one-time)</div>
+            <div class="fin-row-val" id="setupRev">₹1,50,150</div>
+          </div>
+          <div class="fin-row">
+            <div class="fin-row-label" style="font-weight:500;color:var(--text-primary);">Total Monthly Revenue</div>
+            <div class="fin-row-val green" id="totalRev">₹3,01,650</div>
+          </div>
+        </div>
+        <div class="fin-block">
+          <div class="fin-block-title">Cost Structure</div>
+          <div class="fin-row">
+            <div class="fin-row-label">Customer Acquisition</div>
+            <div class="fin-row-val" id="cacTotal">₹8,80,000</div>
+          </div>
+          <div class="fin-row">
+            <div class="fin-row-label">Operations (12-mo)</div>
+            <div class="fin-row-val">₹10,00,000</div>
+          </div>
+          <div class="fin-row">
+            <div class="fin-row-label">Tech Completion</div>
+            <div class="fin-row-val">₹15,00,000</div>
+          </div>
+          <div class="fin-row">
+            <div class="fin-row-label">Brand + Legal</div>
+            <div class="fin-row-val">₹8,00,000</div>
+          </div>
+          <div class="fin-row">
+            <div class="fin-row-label" style="font-weight:500;color:var(--text-primary);">Gross Margin</div>
+            <div class="fin-row-val green">~82%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAC / LTV TABLE -->
+      <div class="fin-block" style="margin-bottom:0;">
+        <div class="fin-block-title">Unit Economics Summary</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);">
+          <div style="background:var(--surface);padding:14px 16px;text-align:center;">
+            <div style="font-family:var(--display);font-size:1.3rem;font-weight:700;color:var(--accent);" id="cac-disp">₹800</div>
+            <div style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.08em;color:var(--text-tertiary);">CAC</div>
+          </div>
+          <div style="background:var(--surface);padding:14px 16px;text-align:center;">
+            <div style="font-family:var(--display);font-size:1.3rem;font-weight:700;color:var(--green);">₹1,212</div>
+            <div style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.08em;color:var(--text-tertiary);">LTV Yr 1</div>
+          </div>
+          <div style="background:var(--surface);padding:14px 16px;text-align:center;">
+            <div style="font-family:var(--display);font-size:1.3rem;font-weight:700;color:var(--green);">1.5×</div>
+            <div style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.08em;color:var(--text-tertiary);">LTV:CAC Yr 1</div>
+          </div>
+          <div style="background:var(--surface);padding:14px 16px;text-align:center;">
+            <div style="font-family:var(--display);font-size:1.3rem;font-weight:700;color:var(--accent);">3×+</div>
+            <div style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.08em;color:var(--text-tertiary);">LTV:CAC Yr 2</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="page-cin">IPNOTEC CORP · CIN: U63122KA2026OPC214615 · BENGALURU, KARNATAKA</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       THE ASK
+  ══════════════════════════════════════════ -->
+  <div class="section-label">07 — The Ask</div>
+
+  <div class="card accent-left">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Seed Round · 2026</div>
+        <div class="card-subtitle">12-MONTH RUNWAY · 3 CITIES · 1,100 CUSTOMERS</div>
+      </div>
+      <div class="card-tag blue">INVESTOR READY</div>
+    </div>
+    <div class="card-body">
+
+      <div class="ask-panel">
+        <div>
+          <div class="ask-amount-display">₹55,00,000</div>
+          <div style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.1em;color:var(--text-tertiary);margin-bottom:12px;">SEED ROUND · GRANT REQUEST · 2026</div>
+          <div class="ask-note">
+            Targeting <strong>1,000 paying .COM users</strong> and <strong>100 .NET business owners</strong> across 3 cities (Bengaluru, Hyderabad, Chennai) within 12 months. Revenue positive at Month 8. Bridge-ready for Series A at Month 12.
+          </div>
+        </div>
+        <div class="ask-targets">
+          <div class="target-row">
+            <div class="target-label">.COM Consumer Users</div>
+            <div class="target-val">1,000</div>
+          </div>
+          <div class="target-row">
+            <div class="target-label">.NET Business Owners</div>
+            <div class="target-val">100</div>
+          </div>
+          <div class="target-row">
+            <div class="target-label">Launch Cities</div>
+            <div class="target-val">3</div>
+          </div>
+          <div class="target-row">
+            <div class="target-label">Onboarding Time (.NET)</div>
+            <div class="target-val">50 minutes</div>
+          </div>
+          <div class="target-row">
+            <div class="target-label">Target MRR</div>
+            <div class="target-val">₹1,55,500+</div>
+          </div>
+          <div class="target-row">
+            <div class="target-label">Target ARR</div>
+            <div class="target-val green">₹18.66L+</div>
+          </div>
+          <div class="target-row">
+            <div class="target-label">Break-even</div>
+            <div class="target-val">Month 8</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USE OF FUNDS -->
+      <div style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.12em;color:var(--text-tertiary);text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:0.5px solid var(--border);">Use of Funds</div>
+      <div class="funds-bar-wrap">
+        <div class="funds-row">
+          <div class="funds-name">Tech Completion</div>
+          <div class="funds-bar-track"><div class="funds-bar-fill" style="width:27%"></div></div>
+          <div class="funds-amount">₹15L</div>
+          <div class="funds-pct">27%</div>
+        </div>
+        <div class="funds-row">
+          <div class="funds-name">User Acquisition</div>
+          <div class="funds-bar-track"><div class="funds-bar-fill" style="width:22%"></div></div>
+          <div class="funds-amount">₹12L</div>
+          <div class="funds-pct">22%</div>
+        </div>
+        <div class="funds-row">
+          <div class="funds-name">Operations (12mo)</div>
+          <div class="funds-bar-track"><div class="funds-bar-fill green-fill" style="width:18%"></div></div>
+          <div class="funds-amount">₹10L</div>
+          <div class="funds-pct">18%</div>
+        </div>
+        <div class="funds-row">
+          <div class="funds-name">.NET Hardware (seed)</div>
+          <div class="funds-bar-track"><div class="funds-bar-fill amber-fill" style="width:16%"></div></div>
+          <div class="funds-amount">₹9L</div>
+          <div class="funds-pct">16%</div>
+        </div>
+        <div class="funds-row">
+          <div class="funds-name">Brand + Marketing</div>
+          <div class="funds-bar-track"><div class="funds-bar-fill" style="width:9%"></div></div>
+          <div class="funds-amount">₹5L</div>
+          <div class="funds-pct">9%</div>
+        </div>
+        <div class="funds-row">
+          <div class="funds-name">Legal + Compliance</div>
+          <div class="funds-bar-track"><div class="funds-bar-fill" style="width:7%"></div></div>
+          <div class="funds-amount">₹4L</div>
+          <div class="funds-pct">7%</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="page-cin">IPNOTEC CORP · CIN: U63122KA2026OPC214615 · BENGALURU, KARNATAKA</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TRACTION
+  ══════════════════════════════════════════ -->
+  <div class="section-label">08 — Traction & Live Properties</div>
+
+  <div class="card accent-left">
+    <div class="card-header">
+      <div>
+        <div class="card-title">What's Built</div>
+        <div class="card-subtitle">REGISTERED · LIVE · DEPLOYING</div>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="traction-grid">
+        <a class="traction-item" href="https://www.ipnotec.com" target="_blank" rel="noopener">
+          <div class="traction-left">
+            <div class="status-dot live"></div>
+            <div class="traction-url">www.ipnotec.com</div>
+          </div>
+          <span class="traction-badge">LIVE · SINGLE END USERS</span>
+        </a>
+        <a class="traction-item" href="https://www.ipnotec.net" target="_blank" rel="noopener">
+          <div class="traction-left">
+            <div class="status-dot live"></div>
+            <div class="traction-url">www.ipnotec.net</div>
+          </div>
+          <span class="traction-badge">LIVE · HOTSPOT MANAGERS</span>
+        </a>
+        <a class="traction-item" href="https://connect.clubicles.club/portal" target="_blank" rel="noopener" style="grid-column:1/-1;border-color:#C0392B;background:#FDF5F5;">
+          <div class="traction-left">
+            <div class="status-dot live" style="background:#C0392B;box-shadow:0 0 0 3px #FDDEDE;"></div>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <div class="traction-url" style="color:#C0392B;font-weight:500;">connect.clubicles.club/portal</div>
+              <div style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.06em;color:#9A3A3A;">CLUBICLES — Coworking Space Aggregation Platform · Live Captive Portal · Experience the .NET product in production</div>
+            </div>
+          </div>
+          <span class="traction-badge" style="border-color:#C0392B;color:#C0392B;background:#FDF5F5;white-space:nowrap;">IN PRODUCTION ↗</span>
+        </a>
+        <div class="traction-item" style="cursor:default;grid-column:1/-1;">
+          <div class="traction-left">
+            <div class="status-dot live"></div>
+            <div class="traction-url" style="font-size:0.65rem;">IPNOTEC CORP · CIN: U63122KA2026OPC214615 · MCA VERIFIED · BENGALURU, KARNATAKA</div>
+          </div>
+          <span class="traction-badge">REGISTERED ENTITY</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;padding:16px 18px;border:0.5px solid var(--border);background:var(--bg);font-size:0.82rem;color:var(--text-secondary);line-height:1.75;">
+        <span style="font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--text-tertiary);display:block;margin-bottom:6px;text-transform:uppercase;">Current Status</span>
+        Both platforms are live for emulation and demonstrate the full IPNOTEC experience. <strong style="color:var(--text-primary);">IPNOTEC is actively seeking a strong Foundation Team and Funds to start the Revolution.</strong> Probable vendors have been identified and Job Descriptions are currently being written.
+        <br><br>
+        <span style="font-family:var(--mono);font-size:0.65rem;color:var(--accent);letter-spacing:0.06em;">CURRENT TEAM — Bharath BholeY · Solo Founder · @IPNOTEC_CORP</span>
+      </div>
+
+    </div>
+    <div class="page-cin">IPNOTEC CORP · CIN: U63122KA2026OPC214615 · BENGALURU, KARNATAKA</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ROADMAP
+  ══════════════════════════════════════════ -->
+  <div class="section-label">09 — Roadmap 2026</div>
+
+  <div class="roadmap">
+    <div class="roadmap-cell">
+      <div class="roadmap-q">Q1 · 2026</div>
+      <div class="roadmap-milestone">Entity Registered</div>
+      <ul class="roadmap-items">
+        <li>CIN obtained</li>
+        <li>MCA verified</li>
+        <li>Domain portfolio secured</li>
+        <li>MVP architecture</li>
+      </ul>
+    </div>
+    <div class="roadmap-cell active">
+      <div class="now-badge">NOW</div>
+      <div class="roadmap-q">Q2 · 2026</div>
+      <div class="roadmap-milestone">MVP Live</div>
+      <ul class="roadmap-items">
+        <li>ipnotec.vip live</li>
+        <li>.COM onboarding active</li>
+        <li>.NET portal beta</li>
+        <li>Seed raise</li>
+      </ul>
+    </div>
+    <div class="roadmap-cell">
+      <div class="roadmap-q">Q3 · 2026</div>
+      <div class="roadmap-milestone">1,100 Customers</div>
+      <ul class="roadmap-items">
+        <li>1,000 .COM users</li>
+        <li>100 .NET businesses</li>
+        <li>3 cities active</li>
+        <li>₹1.55L+ MRR</li>
+      </ul>
+    </div>
+    <div class="roadmap-cell">
+      <div class="roadmap-q">Q4 · 2026</div>
+      <div class="roadmap-milestone">Revenue Positive</div>
+      <ul class="roadmap-items">
+        <li>Break-even Month 8</li>
+        <li>Series A prep</li>
+        <li>5 cities target</li>
+        <li>₹18.66L ARR</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       FOUNDER + CLOSE
+  ══════════════════════════════════════════ -->
+  <div class="section-label">10 — The Founder</div>
+
+  <div class="founder-card">
+    <div class="founder-avatar">B</div>
+    <div>
+      <div class="founder-name">Bharath BholeY</div>
+      <div class="founder-role">SOLO FOUNDER · IPNOTEC CORP · @IPNOTEC_CORP · BENGALURU</div>
+      <div class="founder-bg">
+        MBA (Entrepreneurship & Innovation) — Manipal · BE (Information Science) — UVCE Bengaluru<br>
+        Service Desk → Partner Support → Analyst → Service Manager → IT Project Manager → End User Experience
+      </div>
+      <div class="employer-tags">
+        <span class="employer-tag">Ericsson</span>
+        <span class="employer-tag">Cognizant</span>
+        <span class="employer-tag">Goldman Sachs</span>
+        <span class="employer-tag">MphasiS</span>
+      </div>
+      <div style="margin-top:14px;padding:12px 14px;border:0.5px solid var(--border);background:var(--bg);font-size:0.78rem;color:var(--text-secondary);line-height:1.75;">
+        IPNOTEC is waiting for a <strong style="color:var(--text-primary);">strong Foundation Team and Funds</strong> to start the Revolution. Probable vendors have been identified. Job Descriptions are currently being written. The infrastructure is ready — the team is next.
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <a href="https://www.ipnotec.vip" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:0.6rem;letter-spacing:0.06em;color:#C45A00;text-decoration:none;opacity:0.55;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.55'" title="You found it.">▸ step into the future →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="close-quote">
+    "IPNOTEC is not an app. It is infrastructure — the verified identity layer India's human network has been missing. ₹101 is not a subscription. It is the access fee to India's first trust-verified digital nation."
+  </div>
+  <div class="close-attr">— Bharath BholeY · Solo Founder · IPNOTEC CORP · @IPNOTEC_CORP · <a href="mailto:bharath.bholey@ipnotec.com" style="color:var(--accent);text-decoration:none;letter-spacing:0.04em;">bharath.bholey@ipnotec.com</a></div>
+
+  <!-- ══════════════════════════════════════════
+       GLOBAL CIN FOOTER
+  ══════════════════════════════════════════ -->
+  <div class="cin-footer">
+    IPNOTEC CORP · CIN: U63122KA2026OPC214615 · MCA VERIFIED<br>
+    Bengaluru, Karnataka, India · 2026 · www.ipnotec.com · www.ipnotec.net<br>
+    <a href="mailto:bharath.bholey@ipnotec.com" style="color:var(--text-tertiary);text-decoration:none;letter-spacing:0.1em;">bharath.bholey@ipnotec.com</a><br>
+    CONFIDENTIAL — FOR INVESTOR USE ONLY · ALL RIGHTS RESERVED · © 2026 IPNOTEC CORP
+  </div>
+
+</div><!-- /wrapper -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function fmt(n) {
+  if (n >= 10000000) return '₹' + (n/10000000).toFixed(2) + 'Cr';
+  if (n >= 100000)   return '₹' + (n/100000).toFixed(2) + 'L';
+  if (n >= 1000)     return '₹' + n.toLocaleString('en-IN');
+  return '₹' + n;
+}
+
+function recalc() {
+  var comU  = parseInt(document.getElementById('comUsers').value);
+  var netO  = parseInt(document.getElementById('netOwners').value);
+  var netS  = parseInt(document.getElementById('netSetups').value);
+  var cac   = parseInt(document.getElementById('cacInput').value);
+
+  document.getElementById('comUsersVal').textContent = comU.toLocaleString('en-IN');
+  document.getElementById('netOwnersVal').textContent = netO.toLocaleString('en-IN');
+  document.getElementById('netSetupsVal').textContent = netS.toLocaleString('en-IN');
+  document.getElementById('cacVal').textContent = '₹' + cac.toLocaleString('en-IN');
+
+  var comRev   = comU * 101;
+  var netRev   = netO * 505;
+  var setupRev = netS * 5005;
+  var totalMRR = comRev + netRev + Math.round(setupRev / 12);
+  var arr      = totalMRR * 12;
+  var ltv      = 101 * 12;
+  var cacTotal = (comU + netO) * cac;
+  var beMonth  = Math.min(12, Math.max(6, Math.round(8 * (cac / 800))));
+
+  document.getElementById('comRev').textContent  = fmt(comRev);
+  document.getElementById('netRev').textContent  = fmt(netRev);
+  document.getElementById('setupRev').textContent = fmt(setupRev) + '/yr';
+  document.getElementById('totalRev').textContent = fmt(totalMRR);
+  document.getElementById('cacTotal').textContent = fmt(cacTotal) + ' (total)';
+  document.getElementById('cac-disp').textContent
