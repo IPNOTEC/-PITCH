@@ -1356,6 +1356,12 @@ body {
         </div>
       </div>
 
+      <!-- HEALTH INDICATOR (for investors) -->
+      <div id="healthBanner" style="margin:14px 0 18px;padding:14px 18px;border-radius:4px;border-left:4px solid var(--green);background:rgba(34,197,94,0.08);font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;color:var(--text-primary);transition:all 0.25s ease;">
+        <span id="healthIcon" style="font-weight:700;margin-right:8px;">✓ HEALTHY</span>
+        <span id="healthMsg">Every ₹1 spent on acquisition returns ₹1.5+ in revenue — the business is profitable.</span>
+      </div>
+
       <!-- DETAILED P&L -->
       <div class="fin-grid">
         <div class="fin-block">
@@ -1669,7 +1675,7 @@ body {
   <div class="close-quote">
     "IPNOTEC is not an app. It is infrastructure — the verified identity layer India's human network has been missing. ₹101 is not a subscription. It is the access fee to India's first trust-verified digital nation."
   </div>
-  <div class="close-attr">— Bharath BholeY · Solo Founder · IPNOTEC CORP · @IPNOTEC_CORP · <a href="mailto:bharath.bholey@ipnotec.com" style="color:var(--accent);text-decoration:none;letter-spacing:0.04em;">bharath.bholey@ipnotec.com</a></div>
+  <div class="close-attr">— Bharath BholeY · Solo Founder · IPNOTEC CORP · @IPNOTEC_CORP · <a href="/cdn-cgi/l/email-protection#187a70796a796c70367a7077747d6158716876776c7d7b367b7775" style="color:var(--accent);text-decoration:none;letter-spacing:0.04em;"><span class="__cf_email__" data-cfemail="13717b726172677b3d717b7c7f766a537a637d7c6776703d707c7e">[email&#160;protected]</span></a></div>
 
   <!-- ══════════════════════════════════════════
        GLOBAL CIN FOOTER
@@ -1677,13 +1683,13 @@ body {
   <div class="cin-footer">
     IPNOTEC CORP · CIN: U63122KA2026OPC214615 · MCA VERIFIED<br>
     Bengaluru, Karnataka, India · 2026 · www.ipnotec.com · www.ipnotec.net<br>
-    <a href="mailto:bharath.bholey@ipnotec.com" style="color:var(--text-tertiary);text-decoration:none;letter-spacing:0.1em;">bharath.bholey@ipnotec.com</a><br>
+    <a href="/cdn-cgi/l/email-protection#97f5fff6e5f6e3ffb9f5fff8fbf2eed7fee7f9f8e3f2f4b9f4f8fa" style="color:var(--text-tertiary);text-decoration:none;letter-spacing:0.1em;"><span class="__cf_email__" data-cfemail="62000a031003160a4c000a0d0e071b220b120c0d1607014c010d0f">[email&#160;protected]</span></a><br>
     CONFIDENTIAL — FOR INVESTOR USE ONLY · ALL RIGHTS RESERVED · © 2026 IPNOTEC CORP
   </div>
 
 </div><!-- /wrapper -->
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 function fmt(n) {
   if (n >= 10000000) return '₹' + (n/10000000).toFixed(2) + 'Cr';
   if (n >= 100000)   return '₹' + (n/100000).toFixed(2) + 'L';
@@ -1709,11 +1715,63 @@ function recalc() {
   var arr      = totalMRR * 12;
   var ltv      = 101 * 12;
   var cacTotal = (comU + netO) * cac;
-  var beMonth  = Math.min(12, Math.max(6, Math.round(8 * (cac / 800))));
+  var beMonth  = Math.min(12, Math.max(4, Math.round(8 * (cac / 800) * (1000 / Math.max(comU, 1)))));
 
-  document.getElementById('comRev').textContent  = fmt(comRev);
-  document.getElementById('netRev').textContent  = fmt(netRev);
-  document.getElementById('setupRev').textContent = fmt(setupRev) + '/yr';
+  // Populate DOM
+  document.getElementById('out-mrr').textContent = fmt(totalMRR);
+  document.getElementById('out-arr').textContent = '₹' + (arr / 100000).toFixed(2) + 'L';
+  document.getElementById('out-ltv').textContent = '₹' + ltv.toLocaleString('en-IN');
+  document.getElementById('out-be').textContent  = 'Month ' + beMonth;
+
+  document.getElementById('comRev').textContent   = fmt(comRev);
+  document.getElementById('netRev').textContent   = fmt(netRev);
+  document.getElementById('setupRev').textContent = fmt(setupRev);
   document.getElementById('totalRev').textContent = fmt(totalMRR);
-  document.getElementById('cacTotal').textContent = fmt(cacTotal) + ' (total)';
-  document.getElementById('cac-disp').textContent
+  document.getElementById('cacTotal').textContent = fmt(cacTotal);
+  document.getElementById('cac-disp').textContent = '₹' + cac.toLocaleString('en-IN');
+
+  // ── HEALTH SIGNAL (green / amber / red) based on LTV:CAC ──
+  var ratio  = ltv / cac;                    // true unit economics
+  var banner = document.getElementById('healthBanner');
+  var icon   = document.getElementById('healthIcon');
+  var msg    = document.getElementById('healthMsg');
+  var mrrEl  = document.getElementById('out-mrr');
+  var arrEl  = document.getElementById('out-arr');
+  var beEl   = document.getElementById('out-be');
+
+  var GREEN = '#22c55e', AMBER = '#f59e0b', RED = '#ef4444';
+  var color, label, line;
+
+  if (ratio >= 1.5) {
+    color = GREEN;
+    label = '✓ HEALTHY PROFIT';
+    line  = 'Every ₹1 spent brings back ₹' + ratio.toFixed(2) + ' — the business makes money on every user.';
+  } else if (ratio >= 1.0) {
+    color = AMBER;
+    label = '⚠ TIGHT MARGIN';
+    line  = 'Every ₹1 spent brings back ₹' + ratio.toFixed(2) + ' — barely profitable, scale with caution.';
+  } else {
+    color = RED;
+    label = '✗ LOSING MONEY';
+    line  = 'Every ₹1 spent only brings back ₹' + ratio.toFixed(2) + ' — you lose money on every user. Lower CAC or raise price.';
+  }
+
+  banner.style.borderLeftColor = color;
+  banner.style.background = color === GREEN ? 'rgba(34,197,94,0.08)'
+                         : color === AMBER  ? 'rgba(245,158,11,0.08)'
+                         : 'rgba(239,68,68,0.08)';
+  icon.style.color = color;
+  icon.textContent = label;
+  msg.textContent  = line;
+
+  // Color the headline KPIs too
+  mrrEl.style.color = color;
+  arrEl.style.color = color;
+  beEl.style.color  = beMonth <= 8 ? GREEN : beMonth <= 10 ? AMBER : RED;
+}
+
+// Kick off on load
+document.addEventListener('DOMContentLoaded', recalc);
+</script>
+</body>
+</html>
